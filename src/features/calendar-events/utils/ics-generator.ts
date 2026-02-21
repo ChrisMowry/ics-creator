@@ -48,7 +48,21 @@ export const generateEvent = (event: CalendarEvent): string => {
  * @param events events to be added to the ICS file
  * @returns the text for an ics file
  */
-export const generateICS = (events: CalendarEvent[]): string => {
+export const generateIcsString = (events: CalendarEvent[]): string => {
     const eventStrings = events.map(generateEvent).join('');
     return icsHeader + eventStrings + icsFooter;
 };
+
+/**
+ * Generates a download link for an ICS file based on the provided calendar events.
+ * The function first generates the ICS file content as a string, then creates a Blob from that string,
+ * and finally generates a URL for the Blob that can be used as a download link.
+ * 
+ * @param events events to be added to the ICS file
+ * @returns a URL that can be used to download the generated ICS file
+ */
+export const generateIcsDownloadLink = (events: CalendarEvent[]): string => {
+    const icsString = generateIcsString(events);
+    const blob = new Blob([icsString], { type: 'text/calendar;charset=utf-8;' });
+    return URL.createObjectURL(blob);
+}
